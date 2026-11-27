@@ -2,7 +2,7 @@ Pak Shoes
 
 A responsive online shoe store website for Pak Shoes, Blue Area, Islamabad. Customers can browse shoes by brand and category, add them to a cart, and send their order on WhatsApp.
 
-Live website: https://https://pakshoes.netlify.app/
+Live website: https://pakshoes.netlify.app/
 
 Pak Shoes screenshot
 
