@@ -386,12 +386,8 @@ const REVIEWS_URL = "";
 
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// Pehle se add reviews
-const baseReviews = [
-  { name: "Ali Raza", city: "Islamabad", rating: 5, text: "Bohat comfortable hai. Ek mahine baad bhi bilkul naye jaisa." },
-  { name: "Hamza Khan", city: "Lahore", rating: 5, text: "Delivery tez thi aur packing bohat achi. Sab ne tareef ki." },
-  { name: "Usman Tariq", city: "Karachi", rating: 4, text: "Qeemat ke hisaab se quality zabardast hai." }
-];
+// Koi pehle se likha hua (fake) review nahi. Sirf asli customers ke reviews dikhte hain.
+const baseReviews = [];
 
 let userReviews = [];
 let showAllReviews = false;
@@ -408,6 +404,11 @@ const cleanReview = (r) => ({
 function renderReviews() {
   const all = userReviews.map(cleanReview).filter((r) => r.name && r.text).concat(baseReviews);
   const list = showAllReviews ? all : all.slice(0, 6);
+  if (!all.length) {
+    $("#review-list").innerHTML = `<p class="no-reviews">Abhi tak koi review nahi aaya. Pehla review aap likhein!</p>`;
+    $("#more-reviews").style.display = "none";
+    return;
+  }
   $("#review-list").innerHTML = list.map((r) => `
     <div class="review">
       <div class="stars">${stars(r.rating)}</div>
